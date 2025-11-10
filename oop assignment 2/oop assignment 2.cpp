@@ -1,10 +1,10 @@
 #include <iostream>
-#include <cstring>
+#include <string>
 using namespace std;
 
 class Employee {
 private:
-    char* name;
+    string name;
     int id;
     float salary;
     static int count;
@@ -12,18 +12,12 @@ private:
 
 public:
     // Constructor with initializer list
-    Employee(const char* n, int i, float s) : id(i), salary(s) {
-        name = new char[strlen(n) + 1];
-        strcpy_s(name, strlen(n) + 1, n);
+    Employee(string n, int i, float s) : name(n), id(i), salary(s) {
         count++;
     }
 
-    // Deep Copy Constructor
-    Employee(const Employee& e) {
-        name = new char[strlen(e.name) + 1];
-        strcpy_s(name, strlen(e.name) + 1, e.name);
-        id = e.id;
-        salary = e.salary;
+    // Copy Constructor (Deep copy done automatically for std::string)
+    Employee(const Employee& e) : name(e.name), id(e.id), salary(e.salary) {
         count++;
     }
 
@@ -54,7 +48,6 @@ public:
 
     // Destructor
     ~Employee() {
-        delete[] name;
         count--;
     }
 };
@@ -90,27 +83,23 @@ int main() {
     cout << "Employee 3 (Returned from function):" << endl;
     e3.display();
 
-    // 5. Demonstrate Deep Copy vs Shallow Copy
+    // 5. Deep copy demonstration (handled automatically by string)
     cout << "=== DEEP COPY DEMONSTRATION ===" << endl;
-
-    // Original object
     Employee original("Zain", 103, 70000);
     cout << "Original Employee:" << endl;
     original.display();
 
-    // Create deep copy
     Employee deepCopy = original;
     cout << "Deep Copy (Before modification):" << endl;
     deepCopy.display();
 
-    // Modify original
     original.updateSalary(90000);
     cout << "After modifying original salary to $90000:" << endl;
 
     cout << "Original (Changed):" << endl;
     original.display();
 
-    cout << "Deep Copy (Stays same  proves deep copy):" << endl;
+    cout << "Deep Copy (Stays same - proves deep copy):" << endl;
     deepCopy.display();
 
     // 6. Show total employees
